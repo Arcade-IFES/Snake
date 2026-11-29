@@ -1,0 +1,846 @@
+{
+  "tema": "Bancos de dados",
+  "nivel": "Ensino técnico e superior (do inicial ao avançado)",
+  "questoes": [
+    {
+      "id": "q1",
+      "topico": "Fundamentos",
+      "enunciado": "O que é um banco de dados?",
+      "alternativas": [
+        "Coleção organizada de dados",
+        "Uma planilha impressa",
+        "Um sistema operacional",
+        "Um navegador de internet"
+      ],
+      "correta": 0,
+      "explicacao": "Um banco de dados guarda dados de forma organizada, para que possam ser consultados e atualizados.",
+      "fonte": "https://en.wikipedia.org/wiki/Database"
+    },
+    {
+      "id": "q2",
+      "topico": "Fundamentos",
+      "enunciado": "O que significa a sigla SGBD?",
+      "alternativas": [
+        "Sistema Gerenciador de Banco de Dados",
+        "Sistema Geral de Backup Digital",
+        "Servidor Global de Bases de Dados",
+        "Sistema Gráfico de Bancos Distribuídos"
+      ],
+      "correta": 0,
+      "explicacao": "O SGBD é o programa que cria, controla e protege os bancos de dados, como o PostgreSQL e o MySQL.",
+      "fonte": "https://en.wikipedia.org/wiki/Database#Database_management_system"
+    },
+    {
+      "id": "q3",
+      "topico": "Fundamentos",
+      "enunciado": "Em um banco de dados relacional, como os dados são organizados?",
+      "alternativas": [
+        "Em tabelas com linhas e colunas",
+        "Em pastas de arquivos de texto",
+        "Apenas em grafos de nós",
+        "Em listas de imagens"
+      ],
+      "correta": 0,
+      "explicacao": "No modelo relacional, os dados ficam em tabelas (relações), formadas por linhas e colunas.",
+      "fonte": "https://www.postgresql.org/docs/current/tutorial-concepts.html"
+    },
+    {
+      "id": "q4",
+      "topico": "Fundamentos",
+      "enunciado": "O que representa uma linha (ou registro) de uma tabela?",
+      "alternativas": [
+        "Uma ocorrência dos dados da tabela",
+        "O nome de uma coluna",
+        "Uma cópia do banco",
+        "Um tipo de índice"
+      ],
+      "correta": 0,
+      "explicacao": "Cada linha guarda os dados de uma ocorrência, como um aluno numa tabela de alunos.",
+      "fonte": "https://en.wikipedia.org/wiki/Row_(database)"
+    },
+    {
+      "id": "q5",
+      "topico": "Fundamentos",
+      "enunciado": "Qual é a função de uma chave primária?",
+      "alternativas": [
+        "Identificar cada linha de forma única",
+        "Ordenar a tabela por nome",
+        "Criptografar os dados",
+        "Apagar linhas repetidas sozinha"
+      ],
+      "correta": 0,
+      "explicacao": "A chave primária identifica cada linha de modo único, sem repetição.",
+      "fonte": "https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-PRIMARY-KEYS"
+    },
+    {
+      "id": "q6",
+      "topico": "Fundamentos",
+      "enunciado": "Uma chave primária pode ter valor nulo (NULL)?",
+      "alternativas": [
+        "Não, nunca",
+        "Sim, sempre",
+        "Somente em tabelas vazias",
+        "Somente se for texto"
+      ],
+      "correta": 0,
+      "explicacao": "A chave primária não pode ser nula, porque precisa identificar a linha.",
+      "fonte": "https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-PRIMARY-KEYS"
+    },
+    {
+      "id": "q7",
+      "topico": "Fundamentos",
+      "enunciado": "Qual é a linguagem padrão para consultar bancos de dados relacionais?",
+      "alternativas": [
+        "SQL",
+        "HTML",
+        "CSS",
+        "XML"
+      ],
+      "correta": 0,
+      "explicacao": "SQL (Structured Query Language) é a linguagem padrão dos bancos relacionais.",
+      "fonte": "https://www.postgresql.org/docs/current/tutorial-sql-intro.html"
+    },
+    {
+      "id": "q8",
+      "topico": "Fundamentos",
+      "enunciado": "Qual destes é um SGBD relacional?",
+      "alternativas": [
+        "PostgreSQL",
+        "Photoshop",
+        "Node.js",
+        "Bootstrap"
+      ],
+      "correta": 0,
+      "explicacao": "PostgreSQL é um SGBD relacional de código aberto. Os outros são programas ou bibliotecas de outra área.",
+      "fonte": "https://www.postgresql.org/about/"
+    },
+    {
+      "id": "q9",
+      "topico": "Fundamentos",
+      "enunciado": "Um campo do tipo VARCHAR guarda o quê?",
+      "alternativas": [
+        "Texto de tamanho variável",
+        "Número inteiro",
+        "Data e hora",
+        "Verdadeiro ou falso"
+      ],
+      "correta": 0,
+      "explicacao": "VARCHAR guarda texto e aceita tamanhos diferentes, até um limite definido.",
+      "fonte": "https://www.postgresql.org/docs/current/datatype-character.html"
+    },
+    {
+      "id": "q10",
+      "topico": "Fundamentos",
+      "enunciado": "Para que serve um backup de um banco de dados?",
+      "alternativas": [
+        "Recuperar os dados após uma falha",
+        "Deixar as consultas mais rápidas",
+        "Criar tabelas sozinho",
+        "Trocar o SGBD"
+      ],
+      "correta": 0,
+      "explicacao": "O backup é uma cópia de segurança que permite restaurar os dados depois de uma falha ou de um erro.",
+      "fonte": "https://www.postgresql.org/docs/current/backup.html"
+    },
+    {
+      "id": "q11",
+      "topico": "Modelagem",
+      "enunciado": "No modelo entidade-relacionamento, o que é uma entidade?",
+      "alternativas": [
+        "Objeto do mundo real com dados",
+        "Um comando SQL",
+        "Uma senha de acesso",
+        "Uma cópia de segurança"
+      ],
+      "correta": 0,
+      "explicacao": "Uma entidade representa algo sobre o qual guardamos dados, como Aluno, Curso ou Pedido.",
+      "fonte": "https://en.wikipedia.org/wiki/Entity%E2%80%93relationship_model"
+    },
+    {
+      "id": "q12",
+      "topico": "Modelagem",
+      "enunciado": "O que é um atributo em uma entidade?",
+      "alternativas": [
+        "Propriedade que descreve a entidade",
+        "Uma tabela inteira",
+        "Um usuário do banco",
+        "Um tipo de servidor"
+      ],
+      "correta": 0,
+      "explicacao": "Atributos descrevem a entidade. Em Aluno, por exemplo: nome, matrícula e data de nascimento.",
+      "fonte": "https://en.wikipedia.org/wiki/Entity%E2%80%93relationship_model"
+    },
+    {
+      "id": "q13",
+      "topico": "Modelagem",
+      "enunciado": "O que é uma chave estrangeira?",
+      "alternativas": [
+        "Coluna que aponta para outra tabela",
+        "Senha usada para entrar no banco",
+        "Índice que ordena a tabela",
+        "Nome alternativo da tabela"
+      ],
+      "correta": 0,
+      "explicacao": "A chave estrangeira guarda o valor da chave primária de outra tabela e cria o vínculo entre elas.",
+      "fonte": "https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-FK"
+    },
+    {
+      "id": "q14",
+      "topico": "Modelagem",
+      "enunciado": "Um cliente faz vários pedidos e cada pedido é de um só cliente. Qual é a cardinalidade?",
+      "alternativas": [
+        "Um para muitos (1:N)",
+        "Um para um (1:1)",
+        "Muitos para muitos (N:N)",
+        "Nenhuma relação"
+      ],
+      "correta": 0,
+      "explicacao": "Um cliente se relaciona com muitos pedidos, e cada pedido com um só cliente: relação 1:N.",
+      "fonte": "https://en.wikipedia.org/wiki/Cardinality_(data_modeling)"
+    },
+    {
+      "id": "q15",
+      "topico": "Modelagem",
+      "enunciado": "Como se implementa uma relação muitos para muitos no modelo relacional?",
+      "alternativas": [
+        "Com uma tabela associativa",
+        "Com uma única coluna",
+        "Duplicando as tabelas",
+        "Com uma visão (view)"
+      ],
+      "correta": 0,
+      "explicacao": "Cria-se uma tabela intermediária, com as chaves das duas tabelas, como Matrícula ligando Aluno e Disciplina.",
+      "fonte": "https://en.wikipedia.org/wiki/Associative_entity"
+    },
+    {
+      "id": "q16",
+      "topico": "Modelagem",
+      "enunciado": "O que descreve o modelo lógico de um banco de dados?",
+      "alternativas": [
+        "Tabelas, colunas e chaves",
+        "Só o desenho das telas",
+        "O código do servidor",
+        "O backup do banco"
+      ],
+      "correta": 0,
+      "explicacao": "O modelo lógico define tabelas, colunas e chaves, sem depender dos detalhes de armazenamento do SGBD.",
+      "fonte": "https://en.wikipedia.org/wiki/Logical_schema"
+    },
+    {
+      "id": "q17",
+      "topico": "Modelagem",
+      "enunciado": "Qual diagrama é usado para representar entidades e relacionamentos?",
+      "alternativas": [
+        "Diagrama entidade-relacionamento (DER)",
+        "Fluxograma de rede",
+        "Diagrama de Gantt",
+        "Organograma"
+      ],
+      "correta": 0,
+      "explicacao": "O DER mostra as entidades, seus atributos e como elas se relacionam.",
+      "fonte": "https://en.wikipedia.org/wiki/Entity%E2%80%93relationship_model"
+    },
+    {
+      "id": "q18",
+      "topico": "Modelagem",
+      "enunciado": "O que é integridade referencial?",
+      "alternativas": [
+        "Garantir que chaves estrangeiras existam",
+        "Impedir que a tabela cresça",
+        "Proibir consultas simultâneas",
+        "Criptografar todas as colunas"
+      ],
+      "correta": 0,
+      "explicacao": "A integridade referencial impede que uma chave estrangeira aponte para uma linha que não existe.",
+      "fonte": "https://en.wikipedia.org/wiki/Referential_integrity"
+    },
+    {
+      "id": "q19",
+      "topico": "Modelagem",
+      "enunciado": "Qual é o objetivo da normalização?",
+      "alternativas": [
+        "Reduzir redundância e anomalias",
+        "Aumentar a duplicação de dados",
+        "Apagar as chaves primárias",
+        "Juntar tudo em uma só tabela"
+      ],
+      "correta": 0,
+      "explicacao": "A normalização organiza as tabelas para evitar dados repetidos e problemas ao inserir, alterar e apagar.",
+      "fonte": "https://en.wikipedia.org/wiki/Database_normalization"
+    },
+    {
+      "id": "q20",
+      "topico": "Modelagem",
+      "enunciado": "Uma tabela está na 1ª forma normal (1FN) quando:",
+      "alternativas": [
+        "Cada campo guarda um único valor",
+        "Não tem chave primária",
+        "Tem apenas uma coluna",
+        "Todos os campos são nulos"
+      ],
+      "correta": 0,
+      "explicacao": "Na 1FN os valores são atômicos: um campo não guarda listas nem grupos de valores.",
+      "fonte": "https://en.wikipedia.org/wiki/First_normal_form"
+    },
+    {
+      "id": "q21",
+      "topico": "SQL básico",
+      "enunciado": "Qual comando SQL consulta dados de uma tabela?",
+      "alternativas": [
+        "SELECT",
+        "INSERT",
+        "DELETE",
+        "CREATE"
+      ],
+      "correta": 0,
+      "explicacao": "SELECT lê e devolve dados. INSERT insere, DELETE apaga e CREATE cria objetos.",
+      "fonte": "https://www.postgresql.org/docs/current/sql-select.html"
+    },
+    {
+      "id": "q22",
+      "topico": "SQL básico",
+      "enunciado": "Qual comando insere uma nova linha em uma tabela?",
+      "alternativas": [
+        "INSERT INTO",
+        "SELECT FROM",
+        "DROP TABLE",
+        "ORDER BY"
+      ],
+      "correta": 0,
+      "explicacao": "INSERT INTO adiciona linhas novas: INSERT INTO alunos (nome) VALUES ('Ana');",
+      "fonte": "https://www.postgresql.org/docs/current/sql-insert.html"
+    },
+    {
+      "id": "q23",
+      "topico": "SQL básico",
+      "enunciado": "Qual cláusula filtra as linhas que a consulta devolve?",
+      "alternativas": [
+        "WHERE",
+        "ORDER BY",
+        "GROUP BY",
+        "LIMIT"
+      ],
+      "correta": 0,
+      "explicacao": "WHERE mantém só as linhas que atendem à condição. ORDER BY ordena e GROUP BY agrupa.",
+      "fonte": "https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-WHERE"
+    },
+    {
+      "id": "q24",
+      "topico": "SQL básico",
+      "enunciado": "Qual cláusula ordena o resultado de uma consulta?",
+      "alternativas": [
+        "ORDER BY",
+        "GROUP BY",
+        "SORT WHERE",
+        "ARRANGE"
+      ],
+      "correta": 0,
+      "explicacao": "ORDER BY ordena o resultado, de forma crescente (ASC) ou decrescente (DESC).",
+      "fonte": "https://www.postgresql.org/docs/current/queries-order.html"
+    },
+    {
+      "id": "q25",
+      "topico": "SQL básico",
+      "enunciado": "O que faz o comando SELECT * FROM alunos;",
+      "alternativas": [
+        "Devolve todas as colunas de alunos",
+        "Apaga a tabela alunos",
+        "Cria a tabela alunos",
+        "Devolve só a primeira coluna"
+      ],
+      "correta": 0,
+      "explicacao": "O asterisco (*) significa todas as colunas, e a consulta devolve todas as linhas da tabela.",
+      "fonte": "https://www.postgresql.org/docs/current/sql-select.html"
+    },
+    {
+      "id": "q26",
+      "topico": "SQL básico",
+      "enunciado": "Qual comando altera dados que já existem em uma tabela?",
+      "alternativas": [
+        "UPDATE",
+        "ALTER TABLE",
+        "MODIFY ROW",
+        "CHANGE"
+      ],
+      "correta": 0,
+      "explicacao": "UPDATE muda os valores das linhas. ALTER TABLE muda a estrutura da tabela, não os dados.",
+      "fonte": "https://www.postgresql.org/docs/current/sql-update.html"
+    },
+    {
+      "id": "q27",
+      "topico": "SQL básico",
+      "enunciado": "O que acontece com DELETE FROM alunos; quando não há WHERE?",
+      "alternativas": [
+        "Remove todas as linhas da tabela",
+        "Não remove nada",
+        "Remove só a primeira linha",
+        "Apaga o banco de dados"
+      ],
+      "correta": 0,
+      "explicacao": "Sem WHERE, o DELETE atinge todas as linhas. A tabela continua existindo, mas vazia.",
+      "fonte": "https://www.postgresql.org/docs/current/sql-delete.html"
+    },
+    {
+      "id": "q28",
+      "topico": "SQL básico",
+      "enunciado": "Qual função de agregação conta o número de linhas?",
+      "alternativas": [
+        "COUNT",
+        "SUM",
+        "AVG",
+        "MAX"
+      ],
+      "correta": 0,
+      "explicacao": "COUNT conta linhas. SUM soma, AVG calcula a média e MAX devolve o maior valor.",
+      "fonte": "https://www.postgresql.org/docs/current/functions-aggregate.html"
+    },
+    {
+      "id": "q29",
+      "topico": "SQL básico",
+      "enunciado": "Qual condição encontra nomes que começam com a letra A?",
+      "alternativas": [
+        "nome LIKE 'A%'",
+        "nome = 'A'",
+        "nome LIKE '%A'",
+        "nome IN ('A%')"
+      ],
+      "correta": 0,
+      "explicacao": "No LIKE, o símbolo % representa qualquer texto. 'A%' é tudo o que começa com A.",
+      "fonte": "https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-LIKE"
+    },
+    {
+      "id": "q30",
+      "topico": "SQL básico",
+      "enunciado": "Qual comando cria uma nova tabela?",
+      "alternativas": [
+        "CREATE TABLE",
+        "MAKE TABLE",
+        "NEW TABLE",
+        "INSERT TABLE"
+      ],
+      "correta": 0,
+      "explicacao": "CREATE TABLE define o nome da tabela, suas colunas e as regras (chaves e restrições).",
+      "fonte": "https://www.postgresql.org/docs/current/sql-createtable.html"
+    },
+    {
+      "id": "q31",
+      "topico": "SQL avançado",
+      "enunciado": "O que o INNER JOIN devolve?",
+      "alternativas": [
+        "Só as linhas com correspondência",
+        "Todas as linhas de ambas",
+        "Só as linhas sem correspondência",
+        "Um produto sem condição"
+      ],
+      "correta": 0,
+      "explicacao": "O INNER JOIN devolve apenas as linhas que têm correspondência nas duas tabelas.",
+      "fonte": "https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-JOIN"
+    },
+    {
+      "id": "q32",
+      "topico": "SQL avançado",
+      "enunciado": "O que o LEFT JOIN devolve?",
+      "alternativas": [
+        "Todas as linhas da tabela da esquerda",
+        "Só as linhas da tabela da direita",
+        "Só as linhas sem correspondência",
+        "Nenhuma linha com NULL"
+      ],
+      "correta": 0,
+      "explicacao": "O LEFT JOIN mantém todas as linhas da esquerda. Sem correspondência, as colunas da direita vêm como NULL.",
+      "fonte": "https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-JOIN"
+    },
+    {
+      "id": "q33",
+      "topico": "SQL avançado",
+      "enunciado": "Qual cláusula filtra grupos depois de um GROUP BY?",
+      "alternativas": [
+        "HAVING",
+        "WHERE",
+        "LIMIT",
+        "DISTINCT"
+      ],
+      "correta": 0,
+      "explicacao": "HAVING filtra grupos já agregados. O WHERE filtra as linhas antes do agrupamento.",
+      "fonte": "https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-GROUP"
+    },
+    {
+      "id": "q34",
+      "topico": "SQL avançado",
+      "enunciado": "O que é uma subconsulta?",
+      "alternativas": [
+        "Uma consulta dentro de outra consulta",
+        "Uma tabela temporária vazia",
+        "Uma cópia do banco",
+        "Um tipo de índice"
+      ],
+      "correta": 0,
+      "explicacao": "A subconsulta é um SELECT usado dentro de outro comando, geralmente entre parênteses.",
+      "fonte": "https://www.postgresql.org/docs/current/functions-subquery.html"
+    },
+    {
+      "id": "q35",
+      "topico": "SQL avançado",
+      "enunciado": "O que faz a função de janela ROW_NUMBER() OVER (ORDER BY nota DESC)?",
+      "alternativas": [
+        "Numera as linhas pela ordem da nota",
+        "Soma todas as notas",
+        "Apaga linhas repetidas",
+        "Cria um índice na nota"
+      ],
+      "correta": 0,
+      "explicacao": "As funções de janela calculam sobre um conjunto de linhas sem juntá-las em uma só. Aqui, cada linha recebe um número.",
+      "fonte": "https://www.postgresql.org/docs/current/tutorial-window.html"
+    },
+    {
+      "id": "q36",
+      "topico": "SQL avançado",
+      "enunciado": "Para que serve uma VIEW (visão)?",
+      "alternativas": [
+        "Salvar uma consulta como tabela virtual",
+        "Guardar uma cópia física dos dados",
+        "Criptografar uma coluna",
+        "Acelerar todo INSERT"
+      ],
+      "correta": 0,
+      "explicacao": "A view guarda uma consulta com um nome. Ela pode ser usada como se fosse uma tabela.",
+      "fonte": "https://www.postgresql.org/docs/current/tutorial-views.html"
+    },
+    {
+      "id": "q37",
+      "topico": "SQL avançado",
+      "enunciado": "Qual é a diferença entre UNION e UNION ALL?",
+      "alternativas": [
+        "UNION remove duplicatas; ALL mantém",
+        "UNION mantém duplicatas; ALL remove",
+        "Não há diferença",
+        "ALL só funciona com números"
+      ],
+      "correta": 0,
+      "explicacao": "UNION elimina linhas repetidas do resultado. UNION ALL as mantém e costuma ser mais rápido.",
+      "fonte": "https://www.postgresql.org/docs/current/queries-union.html"
+    },
+    {
+      "id": "q38",
+      "topico": "SQL avançado",
+      "enunciado": "O que uma CTE (cláusula WITH) permite fazer?",
+      "alternativas": [
+        "Nomear uma consulta temporária",
+        "Criar um usuário",
+        "Fazer backup",
+        "Mudar o tipo de uma coluna"
+      ],
+      "correta": 0,
+      "explicacao": "A CTE dá um nome a um resultado intermediário, o que deixa consultas complexas mais legíveis.",
+      "fonte": "https://www.postgresql.org/docs/current/queries-with.html"
+    },
+    {
+      "id": "q39",
+      "topico": "SQL avançado",
+      "enunciado": "Ao calcular AVG(nota), o que acontece com os valores NULL?",
+      "alternativas": [
+        "São ignorados",
+        "Contam como zero",
+        "Causam erro",
+        "Contam como um"
+      ],
+      "correta": 0,
+      "explicacao": "As funções de agregação, exceto COUNT(*), ignoram os NULL. A média usa só os valores presentes.",
+      "fonte": "https://www.postgresql.org/docs/current/functions-aggregate.html"
+    },
+    {
+      "id": "q40",
+      "topico": "SQL avançado",
+      "enunciado": "O que é uma stored procedure (procedimento armazenado)?",
+      "alternativas": [
+        "Bloco de código SQL salvo no banco",
+        "Uma tabela somente leitura",
+        "Um backup automático",
+        "Um tipo de índice"
+      ],
+      "correta": 0,
+      "explicacao": "É um conjunto de comandos guardado no servidor, que pode ser executado pelo nome e receber parâmetros.",
+      "fonte": "https://www.postgresql.org/docs/current/sql-createprocedure.html"
+    },
+    {
+      "id": "q41",
+      "topico": "Transações e índices",
+      "enunciado": "O que é uma transação em um banco de dados?",
+      "alternativas": [
+        "Conjunto de operações tratado como um só",
+        "Uma consulta que nunca falha",
+        "Um backup incremental",
+        "Uma tabela temporária"
+      ],
+      "correta": 0,
+      "explicacao": "Uma transação agrupa operações que devem dar certo juntas ou não valer, como uma transferência bancária.",
+      "fonte": "https://www.postgresql.org/docs/current/tutorial-transactions.html"
+    },
+    {
+      "id": "q42",
+      "topico": "Transações e índices",
+      "enunciado": "Qual propriedade ACID garante o \"tudo ou nada\" em uma transação?",
+      "alternativas": [
+        "Atomicidade",
+        "Consistência",
+        "Isolamento",
+        "Durabilidade"
+      ],
+      "correta": 0,
+      "explicacao": "Atomicidade: ou todas as operações da transação são aplicadas, ou nenhuma delas.",
+      "fonte": "https://en.wikipedia.org/wiki/ACID"
+    },
+    {
+      "id": "q43",
+      "topico": "Transações e índices",
+      "enunciado": "Qual comando desfaz as alterações de uma transação em andamento?",
+      "alternativas": [
+        "ROLLBACK",
+        "COMMIT",
+        "SAVEPOINT",
+        "GRANT"
+      ],
+      "correta": 0,
+      "explicacao": "ROLLBACK cancela a transação e volta ao estado anterior. COMMIT confirma as alterações.",
+      "fonte": "https://www.postgresql.org/docs/current/sql-rollback.html"
+    },
+    {
+      "id": "q44",
+      "topico": "Transações e índices",
+      "enunciado": "O que o comando COMMIT faz?",
+      "alternativas": [
+        "Confirma as alterações da transação",
+        "Desfaz todas as alterações",
+        "Apaga a tabela",
+        "Cria um índice"
+      ],
+      "correta": 0,
+      "explicacao": "COMMIT torna as alterações da transação definitivas e visíveis para as outras conexões.",
+      "fonte": "https://www.postgresql.org/docs/current/sql-commit.html"
+    },
+    {
+      "id": "q45",
+      "topico": "Transações e índices",
+      "enunciado": "Para que serve um índice em uma coluna?",
+      "alternativas": [
+        "Acelerar buscas nessa coluna",
+        "Duplicar a tabela",
+        "Impedir o uso de SELECT",
+        "Criptografar os dados"
+      ],
+      "correta": 0,
+      "explicacao": "O índice funciona como o sumário de um livro: ajuda o SGBD a achar as linhas sem varrer a tabela toda.",
+      "fonte": "https://www.postgresql.org/docs/current/indexes-intro.html"
+    },
+    {
+      "id": "q46",
+      "topico": "Transações e índices",
+      "enunciado": "Qual é o custo de criar índices demais?",
+      "alternativas": [
+        "Escritas mais lentas e mais espaço",
+        "Consultas sempre mais lentas",
+        "Perda da chave primária",
+        "Bloqueio do banco inteiro"
+      ],
+      "correta": 0,
+      "explicacao": "Cada INSERT, UPDATE e DELETE também precisa atualizar os índices, e eles ocupam espaço em disco.",
+      "fonte": "https://www.postgresql.org/docs/current/indexes-intro.html"
+    },
+    {
+      "id": "q47",
+      "topico": "Transações e índices",
+      "enunciado": "O que a propriedade Durabilidade (o D do ACID) garante?",
+      "alternativas": [
+        "Dados confirmados sobrevivem a falhas",
+        "Dados nunca podem ser alterados",
+        "Consultas sempre rápidas",
+        "Tabelas sem chave"
+      ],
+      "correta": 0,
+      "explicacao": "Depois do COMMIT, os dados permanecem gravados mesmo se o servidor cair.",
+      "fonte": "https://www.postgresql.org/docs/current/wal-intro.html"
+    },
+    {
+      "id": "q48",
+      "topico": "Transações e índices",
+      "enunciado": "O que é um deadlock (impasse) em um banco de dados?",
+      "alternativas": [
+        "Transações esperando uma à outra",
+        "Uma consulta muito lenta",
+        "Um índice corrompido",
+        "Um backup incompleto"
+      ],
+      "correta": 0,
+      "explicacao": "No deadlock, cada transação espera um recurso que a outra segura. O SGBD encerra uma delas para desfazer o impasse.",
+      "fonte": "https://www.postgresql.org/docs/current/explicit-locking.html#LOCKING-DEADLOCKS"
+    },
+    {
+      "id": "q49",
+      "topico": "Transações e índices",
+      "enunciado": "O que é uma leitura suja (dirty read)?",
+      "alternativas": [
+        "Ler dados ainda não confirmados",
+        "Ler uma tabela vazia",
+        "Ler dados criptografados",
+        "Ler dados apagados de vez"
+      ],
+      "correta": 0,
+      "explicacao": "Ocorre quando uma transação lê alterações de outra que ainda não deu COMMIT e que pode ser desfeita.",
+      "fonte": "https://www.postgresql.org/docs/current/transaction-iso.html"
+    },
+    {
+      "id": "q50",
+      "topico": "Transações e índices",
+      "enunciado": "O que o comando EXPLAIN mostra sobre uma consulta?",
+      "alternativas": [
+        "O plano de execução escolhido",
+        "O nome de quem a escreveu",
+        "O tamanho do disco",
+        "A senha do banco"
+      ],
+      "correta": 0,
+      "explicacao": "EXPLAIN mostra como o SGBD pretende executar a consulta, por exemplo se vai usar um índice.",
+      "fonte": "https://www.postgresql.org/docs/current/sql-explain.html"
+    },
+    {
+      "id": "q51",
+      "topico": "NoSQL e arquitetura",
+      "enunciado": "Qual destes é um banco NoSQL orientado a documentos?",
+      "alternativas": [
+        "MongoDB",
+        "MySQL",
+        "Oracle Database",
+        "SQLite"
+      ],
+      "correta": 0,
+      "explicacao": "O MongoDB guarda documentos em formato parecido com JSON. Os outros três são relacionais.",
+      "fonte": "https://www.mongodb.com/docs/manual/core/document/"
+    },
+    {
+      "id": "q52",
+      "topico": "NoSQL e arquitetura",
+      "enunciado": "Como o Redis guarda os dados, principalmente?",
+      "alternativas": [
+        "Chave-valor em memória",
+        "Tabelas relacionais",
+        "Grafos de arestas",
+        "Colunas de texto"
+      ],
+      "correta": 0,
+      "explicacao": "O Redis é um banco chave-valor que trabalha em memória, por isso é muito rápido. Serve bem para cache.",
+      "fonte": "https://en.wikipedia.org/wiki/Redis"
+    },
+    {
+      "id": "q53",
+      "topico": "NoSQL e arquitetura",
+      "enunciado": "Com uma falha de rede, o teorema CAP diz que o sistema escolhe entre quais duas propriedades?",
+      "alternativas": [
+        "Consistência e disponibilidade",
+        "Segurança e desempenho",
+        "Custo e agilidade",
+        "Escala e simplicidade"
+      ],
+      "correta": 0,
+      "explicacao": "Em uma partição de rede, um sistema distribuído precisa escolher entre consistência e disponibilidade.",
+      "fonte": "https://en.wikipedia.org/wiki/CAP_theorem"
+    },
+    {
+      "id": "q54",
+      "topico": "NoSQL e arquitetura",
+      "enunciado": "O que é replicação de dados?",
+      "alternativas": [
+        "Copiar dados entre servidores",
+        "Apagar dados antigos",
+        "Comprimir tabelas",
+        "Trocar o SGBD"
+      ],
+      "correta": 0,
+      "explicacao": "Na replicação, os dados são copiados para outros servidores. Isso dá mais disponibilidade e distribui as leituras.",
+      "fonte": "https://en.wikipedia.org/wiki/Replication_(computing)"
+    },
+    {
+      "id": "q55",
+      "topico": "NoSQL e arquitetura",
+      "enunciado": "O que é sharding (particionamento horizontal)?",
+      "alternativas": [
+        "Dividir os dados entre vários servidores",
+        "Criar um índice único",
+        "Criptografar o disco",
+        "Reduzir a memória usada"
+      ],
+      "correta": 0,
+      "explicacao": "No sharding, as linhas são distribuídas em vários servidores (shards), o que ajuda o banco a crescer.",
+      "fonte": "https://en.wikipedia.org/wiki/Shard_(database_architecture)"
+    },
+    {
+      "id": "q56",
+      "topico": "NoSQL e arquitetura",
+      "enunciado": "Qual destes é um banco de dados orientado a grafos?",
+      "alternativas": [
+        "Neo4j",
+        "Redis",
+        "PostgreSQL",
+        "Cassandra"
+      ],
+      "correta": 0,
+      "explicacao": "O Neo4j guarda nós e relacionamentos, e é ótimo para redes sociais e recomendações.",
+      "fonte": "https://en.wikipedia.org/wiki/Neo4j"
+    },
+    {
+      "id": "q57",
+      "topico": "NoSQL e arquitetura",
+      "enunciado": "O que é um data warehouse (armazém de dados)?",
+      "alternativas": [
+        "Base histórica para análises",
+        "Um servidor de e-mail",
+        "Uma tabela temporária",
+        "Um índice de texto"
+      ],
+      "correta": 0,
+      "explicacao": "O data warehouse reúne dados históricos de várias fontes, organizados para análises e relatórios.",
+      "fonte": "https://en.wikipedia.org/wiki/Data_warehouse"
+    },
+    {
+      "id": "q58",
+      "topico": "NoSQL e arquitetura",
+      "enunciado": "O que caracteriza o modelo BASE, comum em bancos NoSQL?",
+      "alternativas": [
+        "Consistência eventual",
+        "Consistência imediata sempre",
+        "Transações ACID rígidas",
+        "Ausência de replicação"
+      ],
+      "correta": 0,
+      "explicacao": "BASE prioriza disponibilidade. Os dados podem ficar diferentes por um tempo e chegam à consistência depois.",
+      "fonte": "https://en.wikipedia.org/wiki/Eventual_consistency"
+    },
+    {
+      "id": "q59",
+      "topico": "NoSQL e arquitetura",
+      "enunciado": "O que significa a sigla ETL em projetos de dados?",
+      "alternativas": [
+        "Extrair, transformar e carregar",
+        "Editar, testar e liberar",
+        "Enviar, trocar e limpar",
+        "Exportar tabelas locais"
+      ],
+      "correta": 0,
+      "explicacao": "ETL é o processo de extrair dados das fontes, transformá-los e carregá-los em outro banco, como um data warehouse.",
+      "fonte": "https://en.wikipedia.org/wiki/Extract,_transform,_load"
+    },
+    {
+      "id": "q60",
+      "topico": "NoSQL e arquitetura",
+      "enunciado": "Qual técnica guarda resultados de consultas em memória para leituras mais rápidas?",
+      "alternativas": [
+        "Cache",
+        "Rollback",
+        "Normalização",
+        "Trigger"
+      ],
+      "correta": 0,
+      "explicacao": "O cache guarda em memória o que foi lido com frequência, o que reduz a carga sobre o banco.",
+      "fonte": "https://en.wikipedia.org/wiki/Cache_(computing)"
+    }
+  ]
+}

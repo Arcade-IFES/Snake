@@ -231,10 +231,11 @@
   .rev-item p + p { margin-top: 4px; }
   #iniciais {
     font: inherit;
-    font-size: 2rem;
+    font-size: 1.6rem;
     text-align: center;
-    letter-spacing: 0.4em;
-    width: 7ch;
+    letter-spacing: 0.2em;
+    width: 14ch;
+    max-width: 100%;
     padding: 6px 4px 6px 12px;
     color: var(--ouro);
     background: #000;
@@ -312,7 +313,7 @@
     <h2 class="titulao">SNAKE</h2>
     <p class="suave">Coma frutas, responda às perguntas e não bata!</p>
     <p id="titulo-versao" class="suave"></p>
-    <p id="titulo-aviso" class="aviso-erro" hidden>Perguntas não encontradas. Verifique o arquivo perguntas.js.</p>
+    <p id="titulo-aviso" class="aviso-erro" hidden>Não foi possível carregar questoes.json. Abra o jogo por um servidor (veja o README).</p>
     <div class="botoes">
       <button id="btn-jogar" class="botao" type="button">Jogar</button>
       <button id="btn-ranking" class="botao sec" type="button">Ranking</button>
@@ -361,9 +362,9 @@
       <div id="revisao-lista"></div>
     </div>
     <div id="bloco-iniciais" hidden>
-      <p class="destaque">Novo recorde!</p>
-      <label for="iniciais">Digite suas iniciais</label>
-      <p><input id="iniciais" type="text" maxlength="3" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text"></p>
+      <p class="destaque" id="titulo-recorde">Novo recorde!</p>
+      <label for="iniciais">Digite seu apelido (1 a 9 letras A-Z ou números)</label>
+      <p><input id="iniciais" type="text" maxlength="9" pattern="[A-Za-z0-9]{1,9}" required autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text"></p>
       <div class="botoes">
         <button id="btn-salvar" class="botao" type="button" disabled>Salvar</button>
         <button id="btn-pular" class="botao sec" type="button">Pular</button>
@@ -391,7 +392,6 @@
   <div id="aviso-tamanho"><p>Gire o aparelho ou aumente a janela.</p></div>
 </div>
 
-<script src="perguntas.js" onerror="window.perguntasFalhou = true"></script>
 <script>
 "use strict";
 
@@ -422,6 +422,8 @@ const LIMIAR_DESLIZE = 24;           // pixels
 const MAX_ALTERNATIVA = 40;
 const MAX_ENUNCIADO = 160;
 const RANKING_MAXIMO = 10;
+const APELIDO_MAXIMO = 9;
+const APELIDO_VALIDO = /^[A-Z0-9]{1,9}$/;
 
 const DIRECOES = {
   CIMA: { x: 0, y: -1, nome: "CIMA" },
@@ -650,6 +652,27 @@ function prepararBanco(lista) {
   return { validas: validas, ignoradas: ignoradas };
 }
 
+// Converte o banco no formato do contrato Recreio Arcade
+// ({ tema, nivel, questoes: [{ id, enunciado, alternativas, correta, explicacao, fonte }] })
+// para o formato interno { q, a, e, m }, em que a alternativa certa fica em a[0].
+// Devolve null se o arquivo não seguir o contrato.
+function converterBanco(dados) {
+  if (!dados || typeof dados !== "object") return null;
+  if (!textoValido(dados.tema, Infinity) || !textoValido(dados.nivel, Infinity)) return null;
+  if (!Array.isArray(dados.questoes) || dados.questoes.length < 20) return null;
+  return dados.questoes.map(function (x) {
+    if (!x || typeof x !== "object" || !textoValido(x.id, Infinity) || !textoValido(x.fonte, Infinity)) return null;
+    if (!Array.isArray(x.alternativas) || x.alternativas.length < 2) return null;
+    if (!Number.isInteger(x.correta) || x.correta < 0 || x.correta >= x.alternativas.length) return null;
+    const certa = x.alternativas[x.correta];
+    const erradas = x.alternativas.filter(function (_, i) { return i !== x.correta; });
+    return {
+      q: x.enunciado, a: [certa].concat(erradas), e: x.explicacao,
+      m: textoValido(x.topico, Infinity) ? x.topico : dados.tema
+    };
+  });
+}
+
 // Sorteia uma matéria por vez (rodízio) e não repete pergunta até esgotar o banco.
 function criarSorteador(validas) {
   let filas = null;
@@ -723,7 +746,7 @@ function registrarResposta(p, perg, indice) {
 
 // ----- ranking -----
 function entradaValida(e) {
-  return !!e && typeof e.i === "string" && /^[A-Z]{3}$/.test(e.i) &&
+  return !!e && typeof e.i === "string" && APELIDO_VALIDO.test(e.i) &&
     Number.isInteger(e.p) && e.p > 0 && Number.isInteger(e.t);
 }
 
@@ -1057,6 +1080,21 @@ testar("validarPergunta", function () {
   afirmar(b.validas.length === 2 && b.ignoradas.length === 1 && b.ignoradas[0] === 1, "pula inválidas");
 });
 
+testar("converterBanco: formato do contrato e índice correto", function () {
+  const item = function (n, correta) {
+    return { id: "q" + n, enunciado: "P" + n, alternativas: ["A", "B", "C", "D"], correta: correta, explicacao: "E", fonte: "F" };
+  };
+  const lista = [];
+  for (let i = 0; i < 20; i++) lista.push(item(i, i % 4));
+  const banco = converterBanco({ tema: "T", nivel: "N", questoes: lista });
+  afirmar(banco.length === 20, "20 questões");
+  afirmar(banco[2].a[0] === "C" && banco[2].a.length === 4 && banco[2].m === "T", "a certa vira a[0]");
+  afirmar(converterBanco({ tema: "T", nivel: "N", questoes: lista.slice(0, 19) }) === null, "menos de 20");
+  afirmar(converterBanco({ nivel: "N", questoes: lista }) === null, "sem tema");
+  const ruim = lista.slice(); ruim[0] = item(0, 4);
+  afirmar(converterBanco({ tema: "T", nivel: "N", questoes: ruim })[0] === null, "índice fora do vetor");
+});
+
 testar("sorteio: sem repetir, matérias equilibradas, reinicia", function () {
   aleatorio = gerarAleatorio(42);
   const banco = [];
@@ -1105,8 +1143,8 @@ testar("ranking: qualifica, ordena, desempata e corta em 10", function () {
 testar("ranking: validação ao carregar", function () {
   afirmar(normalizarRanking(null).length === 0 && normalizarRanking("x").length === 0, "formato errado vira lista vazia");
   const lista = normalizarRanking([
-    { i: "ABC", p: 10, t: 1 }, { i: "ab", p: 10, t: 1 }, { i: "ABCD", p: 10, t: 1 },
-    { i: "AB1", p: 10, t: 1 }, { i: "ABC", p: 0, t: 1 }, { i: "ABC", p: 1.5, t: 1 },
+    { i: "ABC", p: 10, t: 1 }, { i: "ab", p: 10, t: 1 }, { i: "ABCDEFGHIJ", p: 10, t: 1 },
+    { i: "AB-1", p: 10, t: 1 }, { i: "", p: 10, t: 1 }, { i: "ABC", p: 0, t: 1 }, { i: "ABC", p: 1.5, t: 1 },
     { i: "ABC", p: 5, t: "x" }, null, { i: "ZZZ", p: 20, t: 2 }
   ]);
   afirmar(lista.length === 2 && lista[0].i === "ZZZ", "descarta entradas inválidas");
@@ -1426,6 +1464,12 @@ let esperaResultado = 0;
 let contagem = 0;
 let ultimoQuadro = 0;
 let iniciaisPendentes = false;
+let entraNoRanking = false;
+let TEMA_DO_JOGO = "";
+let inicioPartida = 0;
+let duracaoPartida = 0;
+// Integração G3: dentro do fliperama (iframe) o placar é enviado ao contêiner.
+const EM_FLIPERAMA = window.parent !== window;
 let destaqueRanking = null;
 let temporizadorAviso = null;
 const cacheHud = {};
@@ -1504,6 +1548,8 @@ function iniciarPartida() {
   if (bancoValido.length === 0) return;
   partida = criarPartida();
   sorteador = criarSorteador(bancoValido);
+  inicioPartida = performance.now();
+  duracaoPartida = 0;
   acumulador = 0;
   contagem = CONTAGEM_SEGUNDOS;
   iniciarAudio();
@@ -1608,6 +1654,7 @@ function continuarDoResultado() {
 function terminarPartida() {
   tocarSom("fim");
   const p = partida;
+  duracaoPartida = Math.floor((performance.now() - inicioPartida) / 1000);
   $("fim-titulo").textContent = p.ganhou ? "Você venceu!" : "Fim de jogo";
   $("fim-pontos").textContent = String(p.pontos);
   $("fim-tamanho").textContent = String(p.cobra.length);
@@ -1631,7 +1678,11 @@ function terminarPartida() {
   }
 
   ranking = carregarRanking();
-  iniciaisPendentes = armazenamentoOk && qualifica(p.pontos, ranking);
+  entraNoRanking = armazenamentoOk && qualifica(p.pontos, ranking);
+  // No fliperama o apelido é sempre pedido, para enviar o placar.
+  iniciaisPendentes = entraNoRanking || EM_FLIPERAMA;
+  $("titulo-recorde").hidden = !entraNoRanking;
+  $("btn-pular").hidden = EM_FLIPERAMA;
   $("msg-armazenamento").hidden = armazenamentoOk;
   $("bloco-iniciais").hidden = !iniciaisPendentes;
   $("bloco-fim-botoes").hidden = iniciaisPendentes;
@@ -1640,10 +1691,34 @@ function terminarPartida() {
   mudarEstado(iniciaisPendentes ? "INICIAIS" : "FIM");
 }
 
+function enviarPlacar(apelido) {
+  if (!EM_FLIPERAMA) return;
+  const acertos = partida.registros.filter(function (r) { return r.resultado === "CERTA"; }).length;
+  const placar = {
+    tipo: "PLACAR",
+    apelido: apelido,
+    pontos: partida.pontos,
+    duracao: duracaoPartida,
+    acertos: acertos,
+    erros: partida.registros.length - acertos,
+    tema: TEMA_DO_JOGO
+  };
+  const origemPai = document.referrer ? new URL(document.referrer).origin : "*";
+  window.parent.postMessage(placar, origemPai);
+}
+
 function salvarIniciais() {
   if (estado !== "INICIAIS") return;
   const iniciais = $("iniciais").value;
-  if (!/^[A-Z]{3}$/.test(iniciais)) return;
+  if (!APELIDO_VALIDO.test(iniciais)) return;
+  enviarPlacar(iniciais);
+  if (!entraNoRanking) {
+    iniciaisPendentes = false;
+    $("bloco-iniciais").hidden = true;
+    $("bloco-fim-botoes").hidden = false;
+    mudarEstado("FIM");
+    return;
+  }
   const entrada = { i: iniciais, p: partida.pontos, t: Date.now() };
   const nova = inserirNoRanking(ranking, entrada);
   if (salvarRanking(nova)) {
@@ -1839,13 +1914,13 @@ function ligarEntrada() {
 
   const campo = $("iniciais");
   campo.addEventListener("input", function () {
-    campo.value = campo.value.toUpperCase().replace(/[^A-Z]/g, "").slice(0, 3);
-    $("btn-salvar").disabled = campo.value.length !== 3;
+    campo.value = campo.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, APELIDO_MAXIMO);
+    $("btn-salvar").disabled = !APELIDO_VALIDO.test(campo.value);
   });
   campo.addEventListener("keydown", function (e) {
     // o mesmo Enter não pode chegar ao tratador global, que já veria a tela do ranking
     e.stopPropagation();
-    if (e.key === "Enter" && campo.value.length === 3) { e.preventDefault(); salvarIniciais(); }
+    if (e.key === "Enter" && APELIDO_VALIDO.test(campo.value)) { e.preventDefault(); salvarIniciais(); }
   });
 
   // pausa automática ao sair da página
@@ -1871,19 +1946,37 @@ function iniciar() {
   mudo = carregarMudo();
   ranking = carregarRanking();
 
-  const banco = prepararBanco(typeof PERGUNTAS === "undefined" ? null : PERGUNTAS);
-  bancoValido = banco.validas;
-  if (banco.ignoradas.length) console.warn("Perguntas ignoradas (posições no arquivo):", banco.ignoradas.join(", "));
-  const semPerguntas = bancoValido.length === 0 || window.perguntasFalhou === true;
-  if (window.perguntasFalhou === true) bancoValido = [];
-  $("titulo-aviso").hidden = !semPerguntas;
-  $("btn-jogar").disabled = semPerguntas;
+  bancoValido = [];
+  $("btn-jogar").disabled = true;
+  $("titulo-aviso").hidden = true;
+  carregarBanco();
 
   aplicarMudo();
   ligarEntrada();
   ajustarTabuleiro();
   mudarEstado("TITULO");
   requestAnimationFrame(quadro);
+}
+
+// O banco oficial fica em questoes.json, no formato do contrato Recreio Arcade.
+async function carregarBanco() {
+  let lista = null;
+  try {
+    const resposta = await fetch("questoes.json", { cache: "no-store" });
+    if (!resposta.ok) throw new Error("HTTP " + resposta.status);
+    const dados = await resposta.json();
+    lista = converterBanco(dados);
+    if (lista) TEMA_DO_JOGO = dados.tema;
+  } catch (erro) {
+    console.error("Não foi possível carregar questoes.json:", erro);
+  }
+  const banco = prepararBanco(lista);
+  bancoValido = banco.validas;
+  if (banco.ignoradas.length) console.warn("Perguntas ignoradas (posições no arquivo):", banco.ignoradas.join(", "));
+  const semPerguntas = bancoValido.length === 0;
+  $("titulo-aviso").hidden = !semPerguntas;
+  $("btn-jogar").disabled = semPerguntas;
+  $("btn-ranking-jogar").disabled = semPerguntas;
 }
 
 function iniciarTestes() {

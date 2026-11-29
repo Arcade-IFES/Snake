@@ -1,7 +1,8 @@
 name: Versão e publicação
 
 # A cada commit na main, aumenta a versão do jogo, cria a tag vX.Y.Z e publica a Release.
-# A versão mora só na constante VERSAO do index.html.
+# A versão mora na constante VERSAO do index.html e é copiada para game.json.versao,
+# que precisa ser igual à tag (contrato Recreio Arcade).
 #
 # Como o número sobe:
 #   - "BREAKING CHANGE" na mensagem, ou "tipo!:" (por exemplo "feat!:") -> MAIOR
@@ -63,12 +64,14 @@ jobs:
           echo "atual=$ATUAL" >> "$GITHUB_OUTPUT"
           echo "nova=$NOVA" >> "$GITHUB_OUTPUT"
 
-      - name: Gravar a nova versão no index.html
+      - name: Gravar a nova versão no index.html e no game.json
         env:
           NOVA: ${{ steps.versao.outputs.nova }}
         run: |
           sed -i -E "s/(const VERSAO = \")[0-9]+\.[0-9]+\.[0-9]+(\")/\1$NOVA\2/" index.html
           grep -q "const VERSAO = \"$NOVA\"" index.html
+          sed -i -E "s/^([[:space:]]*\"versao\":[[:space:]]*\")[^\"]+(\")/\1$NOVA\2/" game.json
+          grep -q "\"versao\": \"$NOVA\"" game.json
 
       - name: Commitar a versão e criar a tag
         env:
@@ -76,7 +79,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html
+          git add index.html game.json
           git commit -m "chore: versão $NOVA [skip ci]"
           git tag -a "v$NOVA" -m "Snake v$NOVA"
           git push origin HEAD:main
@@ -85,7 +88,7 @@ jobs:
       - name: Empacotar o jogo
         env:
           NOVA: ${{ steps.versao.outputs.nova }}
-        run: zip "snake-v$NOVA.zip" index.html perguntas.js README.md
+        run: zip "snake-v$NOVA.zip" index.html game.json questoes.json capa.png CREDITOS.md README.md
 
       - name: Criar a Release
         env:

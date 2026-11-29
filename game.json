@@ -1,0 +1,15 @@
+{
+  "id": "snake-bancos-de-dados",
+  "nome": "Snake — Bancos de Dados",
+  "versao": "1.1.0",
+  "autores": ["Caio Chiabai de Oliveira", "MuriloDias12", "Arthur"],
+  "descricao": "Jogo da cobrinha no estilo dos fliperamas: coma frutas para crescer e pontuar e, a cada cinco frutas, coma a fruta \"?\" para responder a uma pergunta sobre bancos de dados, do inicial ao avançado. Acertos dão bônus temporários; erros aceleram a cobra.",
+  "controles": "Setas ou W, A, S e D movimentam; teclas 1 a 4 respondem às perguntas; P ou Esc pausa; M liga ou desliga o som; Enter confirma o apelido.",
+  "entrada": "index.html",
+  "capa": "capa.png",
+  "classico_referencia": "Snake",
+  "mecanica": "labirinto",
+  "tema": "Bancos de dados",
+  "nivel": "Ensino técnico e superior (do inicial ao avançado)",
+  "questoes": "questoes.json"
+}

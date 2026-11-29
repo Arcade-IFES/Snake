@@ -9,9 +9,10 @@ bônus. Feito para os estudantes do Ifes.
 ## Como abrir
 
 1. Baixe a pasta do jogo (ou o `.zip` da página de Releases do GitHub) e extraia.
-2. Dê dois cliques no arquivo `index.html`. Ele abre no navegador.
+2. Como o jogo carrega o banco `questoes.json`, abra-o por um servidor local na pasta do jogo, por exemplo
+   `python3 -m http.server 8000`, e acesse `http://localhost:8000` no navegador.
 
-Não precisa instalar nada, nem de internet, nem de servidor. Funciona no computador e no celular.
+Não precisa instalar nada além disso, nem de internet. Funciona no computador e no celular.
 
 ## Como jogar
 
@@ -55,32 +56,57 @@ joga (não durante a pausa nem durante as perguntas).
 ### Fim de jogo e ranking
 
 No fim, o jogo mostra a **revisão das perguntas** que você errou, com a resposta certa e a explicação. Se a
-sua pontuação entrar no top 10, digite três letras (suas iniciais) para salvá-la. O ranking fica guardado no
-próprio navegador do seu aparelho: cada computador ou celular tem o seu.
+sua pontuação entrar no top 10, digite um apelido de 1 a 9 caracteres (letras A-Z e números) para salvá-la.
+O ranking fica guardado no próprio navegador do seu aparelho: cada computador ou celular tem o seu.
+
+### Integração com o fliperama (G3)
+
+Quando o jogo roda dentro de um iframe do fliperama, o apelido é pedido ao fim de **toda** partida (o botão
+"Pular" fica oculto) e, ao confirmar, o jogo envia ao contêiner com `window.parent.postMessage`:
+
+```json
+{ "tipo": "PLACAR", "apelido": "CAIO", "pontos": 340, "duracao": 95, "acertos": 3, "erros": 1, "tema": "Bancos de dados" }
+```
+
+`duracao` é em segundos; `acertos` e `erros` contam as perguntas da fruta "?" (tempo esgotado conta como erro).
+Fora do iframe nada é enviado.
 
 ## Como editar as perguntas
 
-As perguntas ficam no arquivo `perguntas.js`, separado do jogo. Abra-o em qualquer editor de texto. Cada
-pergunta tem este formato:
+As perguntas ficam no arquivo `questoes.json`, separado do jogo, no formato do contrato de submissão do
+Recreio Arcade. Abra-o em qualquer editor de texto:
 
-```js
+```json
 {
-  q: "Qual é a função de uma chave primária?",
-  a: ["Identificar cada linha de forma única", "Ordenar a tabela por nome", "Criptografar os dados", "Apagar linhas repetidas sozinha"],
-  e: "A chave primária identifica cada linha de modo único, sem repetição.",
-  m: "Fundamentos"
+  "tema": "Bancos de dados",
+  "nivel": "Ensino técnico e superior (do inicial ao avançado)",
+  "questoes": [
+    {
+      "id": "q5",
+      "topico": "Fundamentos",
+      "enunciado": "Qual é a função de uma chave primária?",
+      "alternativas": ["Identificar cada linha de forma única", "Ordenar a tabela por nome", "Criptografar os dados", "Apagar linhas repetidas sozinha"],
+      "correta": 0,
+      "explicacao": "A chave primária identifica cada linha de modo único, sem repetição.",
+      "fonte": "https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-PRIMARY-KEYS"
+    }
+  ]
 }
 ```
 
-- `q`: o enunciado, com no máximo 160 caracteres.
-- `a`: as alternativas, com pelo menos 4 itens diferentes entre si, de até 40 caracteres cada. **A primeira é sempre a correta**:
-  o jogo embaralha ao mostrar. Se houver mais de 4, o jogo sorteia 3 erradas.
-- `e`: uma explicação curta, mostrada depois da resposta.
-- `m`: o tópico. O jogo alterna entre os tópicos e não repete uma pergunta até usar todas.
+- `tema` e `nivel`: precisam ser iguais aos do `game.json`. O banco precisa ter pelo menos 20 questões.
+- `id`: identificador único da questão (`q1`, `q2`...).
+- `enunciado`: o texto da pergunta, com no máximo 160 caracteres.
+- `alternativas`: pelo menos 4 itens diferentes entre si, de até 40 caracteres cada. O jogo embaralha ao
+  mostrar; se houver mais de 4, sorteia 3 erradas.
+- `correta`: o índice da alternativa certa, começando em zero (`0` é a primeira).
+- `explicacao`: uma explicação curta, mostrada depois da resposta.
+- `fonte`: a referência que confirma a resposta.
+- `topico` (opcional, usado só por este jogo): o jogo alterna entre os tópicos e não repete uma pergunta até
+  usar todas. Sem ele, todas as perguntas ficam no mesmo tópico.
 
 Perguntas fora desse formato são ignoradas (o console do navegador lista quais). Se o arquivo faltar ou não
-tiver nenhuma pergunta válida, a tela inicial mostra "Perguntas não encontradas. Verifique o arquivo
-perguntas.js." e o botão "Jogar" fica desativado.
+seguir o contrato, a tela inicial mostra um aviso e o botão "Jogar" fica desativado.
 
 O jogo acompanha 60 perguntas de bancos de dados, em 6 tópicos, do mais inicial ao mais avançado:
 Fundamentos, Modelagem, SQL básico, SQL avançado, Transações e índices, e NoSQL e arquitetura.
@@ -94,16 +120,19 @@ automáticas das regras do jogo. A página mostra "ok" ou "falhou" para cada uma
 
 - **Código, arte e som:** feitos para este projeto. Os gráficos são desenhados pelo próprio jogo e os sons
   e a música são gerados na hora pelo navegador (Web Audio), sem arquivos de áudio.
-- **Perguntas:** escritas para este projeto, sem cópia de provas, livros ou de outros jogos.
+- **Perguntas:** escritas para este projeto, sem cópia de provas, livros ou de outros jogos. A referência de
+  cada uma está no campo `fonte` de `questoes.json`.
+- **Autoria completa:** veja [CREDITOS.md](./CREDITOS.md).
 - **Ferramenta de especificação:** [GitHub Spec Kit](https://github.com/github/spec-kit).
 
 ## Versões e publicação
 
-O jogo usa versionamento semântico (`MAIOR.MENOR.CORREÇÃO`). O número mora em um só lugar: a constante
-`VERSAO` no começo do script de `index.html`.
+O jogo usa versionamento semântico (`MAIOR.MENOR.CORREÇÃO`). O número mora na constante `VERSAO` no começo
+do script de `index.html`; o workflow copia o mesmo número para `game.json.versao`, que o portal exige igual
+à tag.
 
 A versão sobe sozinha a cada commit na `main` (inclusive na junção de um Pull Request). O GitHub Actions
-aumenta o número em `VERSAO`, faz um commit `chore: versão X.Y.Z [skip ci]`, cria a tag `vX.Y.Z` e publica a
+aumenta o número em `VERSAO` e em `game.json`, faz um commit `chore: versão X.Y.Z [skip ci]`, cria a tag `vX.Y.Z` e publica a
 Release com o `.zip` do jogo. Como o número sobe:
 
 - mensagem com `BREAKING CHANGE` ou `tipo!:` (por exemplo `feat!:`): sobe o MAIOR (2.0.0);
@@ -121,5 +150,8 @@ especificação, o plano e as tarefas estão em `specs/001-snake-game/`.
 Arquivos do jogo:
 
 - `index.html`: o jogo inteiro (HTML, CSS e JavaScript, sem dependências)
-- `perguntas.js`: o banco de perguntas
+- `game.json`: manifesto do jogo para o portal Recreio Arcade
+- `questoes.json`: o banco de perguntas
+- `capa.png`: imagem de capa
+- `CREDITOS.md`: autoria e créditos
 - `.github/workflows/release.yml`: publicação automática das Releases
